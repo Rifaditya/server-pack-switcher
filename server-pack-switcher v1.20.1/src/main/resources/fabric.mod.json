@@ -11,7 +11,7 @@
     "homepage": "https://github.com/Rifaditya/server-pack-switcher",
     "sources": "https://github.com/Rifaditya/server-pack-switcher"
   },
-  "license": "GPL-3.0-or-later",
+  "license": "DSRL-1.0",
   "icon": "assets/serverpackswitcher/icon.png",
   "environment": "*",
   "entrypoints": {

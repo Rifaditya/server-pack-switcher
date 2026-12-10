@@ -1,5 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-
 package net.serverpackswitcher.config;
 
 // Verified against: FabricLoader.java (Fabric Loader API)

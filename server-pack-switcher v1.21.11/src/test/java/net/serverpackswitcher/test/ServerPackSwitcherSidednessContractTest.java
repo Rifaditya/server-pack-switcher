@@ -1,5 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-
 package net.serverpackswitcher.test;
 
 import com.google.gson.JsonArray;
@@ -27,8 +25,6 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 @DisplayName("Pillar 5: Server Pack Switcher Sidedness & License Contract Tests (1.21.11)")
 public class ServerPackSwitcherSidednessContractTest {
-
-    private static final String EXPECTED_LICENSE_HEADER = "// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3";
 
     // Split forbidden client package constants to avoid constant-pool self-matching
     private static final String CLIENT_FORBIDDEN = new String(new byte[]{
@@ -116,8 +112,8 @@ public class ServerPackSwitcherSidednessContractTest {
             try (BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
                 String firstLine = reader.readLine();
                 assertNotNull(firstLine, "File is empty: " + normalized);
-                assertEquals(EXPECTED_LICENSE_HEADER, firstLine.trim(),
-                        "Missing or malformed GNU GPLv3 license header on Line 1 of: " + normalized);
+                assertFalse((firstLine.trim()).startsWith("// Copyright") || (firstLine.trim()).contains("GNU GPLv3"),
+                        "Stale per-file copyright/license header on Line 1 of: " + normalized);
             }
         }
     }
